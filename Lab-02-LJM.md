@@ -1,12 +1,12 @@
-#Goal Of The Lab
+# Goal Of The Lab
 
 The goal for this lab was to learn the very important lessons on how to visualize data from files and working with them in plots or functions.
 
-#Summary
+# Summary
 
 During this lab we started off learning the basics for modulo and using it for the first time in a function to identify odd or even numbers. After doing this, we then went on to taking a text file data and used it to plot graphs to visualize the data. 
 
-#Modulos
+# Modulos
 
 ```python
 # create your function here
@@ -19,7 +19,7 @@ def oddeven(x):
     print("even steven")
 ```
 
-#Plotting From A File
+# Plotting From A File
 
 ```python
 !wget http://www-personal.umich.edu/~mejn/cp/data/stars.txt
@@ -84,7 +84,7 @@ cb.set_label('Temperature (K)')
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/89916512-122d-4719-9305-62870ddd8fd7)
 
 
-#Polar Plot
+# Polar Plot
 
 ```python
 # create an array of radial values, r, that range from 0 to 2 with 200 steps
@@ -129,7 +129,7 @@ ax.grid(True)
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/2ef08085-84e4-417c-ae8b-e788ae15f0a7)
 
 
-#Displaying A Image
+# Displaying A Image
 
 ```python
 # we will use the image reader from matplotlib
@@ -147,7 +147,7 @@ plt.imshow(my2image)
 ```
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/39b460cc-3d49-4d53-bbcd-4c0daaae1d80)
 
-#Fitting A Straight Line
+# Fitting A Straight Line
 
 ```python
 !wget http://www-personal.umich.edu/~mejn/cp/data/millikan.txt
@@ -168,7 +168,7 @@ print(f"planck constant for this problem is: {h} and the work function is: {c[1]
 ```
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/fecb11e0-9e87-4a6b-8f64-3d43da56120b)
 
-#Histograms
+# Histograms
 
 ```python
 plt.figure(figsize=(8,6))
@@ -194,7 +194,7 @@ plt.axvline(np.mean(gauss_values) - np.std(gauss_values),linewidth=4,color='y',l
 ```
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/a8861121-82ef-447f-8ca1-e87701007620)
 
-#Multi-Panel Plot
+# Multi-Panel Plot
 
 ```python
 # Your code here
