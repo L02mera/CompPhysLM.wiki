@@ -4,7 +4,7 @@ The goal for this lab was to learn the very important lessons on how to visualiz
 
 #Summary
 
-
+During this lab we started off learning the basics for modulo and using it for the first time in a function to identify odd or even numbers. After doing this, we then went on to taking a text file data and used it to plot graphs to visualize the data. 
 
 #Modulos
 
@@ -64,10 +64,10 @@ plt.text(12000,18, 'This is where the white dwarfs are\nbelow 10(temp) and after
 # the sequence around T=5000 and magnitude=0 are giants
 # add a label to show where the giants are using plt.text()
 plt.text(5000,0, 'This is where the giants are')
-
+```
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/241e9c10-9ce3-41f4-b363-78217c490dd1)
 
-
+```python
 # plot again using the scatter plot command,
 # and color code by the temperature of the star
 # note that c=mycolor is how you add color to the scatter plot.
@@ -80,9 +80,9 @@ ax.invert_xaxis()
 ax.invert_yaxis()
 cb = plt.colorbar()
 cb.set_label('Temperature (K)')
-
-![image](https://github.com/L02mera/CompPhysLM/assets/135058438/89916512-122d-4719-9305-62870ddd8fd7)
 ```
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/89916512-122d-4719-9305-62870ddd8fd7)
+
 
 #Polar Plot
 
@@ -101,10 +101,10 @@ ax.grid(True)
 
 ax.set_title("A line plot on a polar axis", va='bottom')
 plt.show()
-
+```
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/e8c575b0-8edf-4dbe-bce3-965d0864894e)
 
-
+```python
 # make another polar plot showing sine and cosine of theta
 # let theta range from zero to 2 pi, with 200 steps
 
@@ -125,31 +125,94 @@ ax.plot(theta2, r2)
 
 ax.set_rticks([0.25, .5, .75,1])  # Less radial ticks
 ax.grid(True)
-
+```
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/2ef08085-84e4-417c-ae8b-e788ae15f0a7)
 
-```
 
 #Displaying A Image
 
 ```python
-##########
+# we will use the image reader from matplotlib
+# (there are other options - feel free to google)
+# enter the image name below
+myimage = image.imread("Siena_Obs_3.jpg")
+
+plt.imshow(myimage)
 ```
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/e1d99f43-c096-4d5f-be5e-51676e8691a7)
+```python
+# code to plot your second image here
+my2image = image.imread("dawg.jpeg")
+plt.imshow(my2image)
+```
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/39b460cc-3d49-4d53-bbcd-4c0daaae1d80)
 
 #Fitting A Straight Line
 
 ```python
-##########
+!wget http://www-personal.umich.edu/~mejn/cp/data/millikan.txt
+# enter your code here
+# first create a series of comments to describe what your code will do
+# then develop the code
+millikan = np.loadtxt('millikan.txt') #taking in the data
+Hertz = millikan[:,0] #x value data from the data file
+Volts = millikan[:,1] #y value data from the data file
+c = np.polyfit(Hertz,Volts,1)
+h = 6.626*10**-34
+e = 1.6*10**-19
+xline = np.linspace(5.4874e+14,1.184e+15,100) #line spacing the data to fit in the figure
+yline = np.polyval(c,xline)
+plt.plot(xline,yline) # the blue line functions
+plt.plot(Hertz,Volts,'k*') # the black stars
+print(f"planck constant for this problem is: {h} and the work function is: {c[1]}")
 ```
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/fecb11e0-9e87-4a6b-8f64-3d43da56120b)
 
 #Histograms
 
 ```python
-##########
+plt.figure(figsize=(8,6))
+
+gauss_values = np.random.normal(size=2000000)
+plt.hist(gauss_values)
+print("average value = {:.2f}".format(np.mean(gauss_values)))
+print("the STD = {:.2f}".format(np.std(gauss_values)))
+
+# add code to plot a vertical line at the average
+# use plt.axvline()
+plt.axvline(np.mean(gauss_values),linewidth=4,color='r')
+
+# add code to plot dotted vertical lines at
+# average + std
+plt.axvline(np.mean(gauss_values) + np.std(gauss_values),linewidth=4,color='g',linestyle='--')
+# average - std
+plt.axvline(np.mean(gauss_values) - np.std(gauss_values),linewidth=4,color='y',linestyle='--')
+
+# once your figure is set, try increasing the sample size
+# what happens to the mean and std as the sample size increases?
+#the STD stays around the number 1 while the average hardly changes from just looking at the graph
 ```
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/a8861121-82ef-447f-8ca1-e87701007620)
 
 #Multi-Panel Plot
 
 ```python
-##########
+# Your code here
+plt.subplot(2,2,1)
+theta1 = np.linspace(0,2*np.pi,100) #
+plt.plot(theta1,np.sin(theta1))
+
+plt.subplot(2,2,2)
+theta2 = np.linspace(0,2*np.pi,100)
+plt.plot(theta2,np.cos(theta2))
+
+plt.subplot(2,2,3)
+theta3 = np.linspace(0,2*np.pi,100)
+plt.plot(theta3,np.tan(theta3))
+
+plt.subplot(2,2,4)
+plt.plot(theta1,np.sin(theta1))
+plt.plot(theta2,np.cos(theta2))
+plt.plot(theta3,np.tan(theta3))
 ```
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/294ac16c-e86a-45f1-b9a2-d474f8cee551)
