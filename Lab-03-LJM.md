@@ -2,13 +2,13 @@
 
 The goal for this lab was to learn about Eulor's Method and create the method through colab to understand how to code a series and plot plots with the outputs
 
-## Summary
+# Summary
 
 In the beginning of the lab we first had a little lecture/refresh on taylor series and series in general, but then we got into Eulors Method and it basically gave us the basis for what we need to do for the lab itself. When we started the lab we first had a small function problem to do for a little refresher on function which is shown below. During the prelecture in the beginning of class we also had a brief explanation of Ordinary Differential Equation and we solved the equation  $\frac{dN}{dt} = - \frac{N}{\tau}$  from using separable Differential Equation. We then got into Eulors Method which is $N(t + Δt) ≈ N(t) + \frac{dN}{dt} \Delta t$ and implementing the taylor expansions derived from the first ODE which is all shown below in the Eulors Method section. We then used these answers to put in colab code and have it working as if its a Eulor's Method calculator. Once we had these functions working with correct values, we got into visualizing the data with configure the $dt$ variable and plotting each one of the $dt$ trials in one plot which is all shown below.  
 
 
 
-## Background (Radioactive Decay, ODE's)
+# Background (Radioactive Decay, ODE's)
 ODE'S are Ordinary Differential Equations and they are equation that can be used to find a variable/function. "Ordinary" means only one variable you can find and "Differential Equation" is basically a equation with a derivative in it. 
 
 Solving the ODE $\frac{dN}{dt} = - \frac{N}{\tau}$:
@@ -41,7 +41,7 @@ STd = A[1]
 print(f"The standard deviation for the random array is: {STd:.2f}")
 ```
 
-## Eulor's Method
+# Eulor's Method
 Taylor Expansion for $N(t)$ as
 $$N(t + Δt) ≈ N(t) + \frac{dN}{dt} \Delta t$$
 We can then substitute $\frac{dN}{dt} = - \frac{N}{\tau}$ to get
@@ -69,4 +69,4 @@ def initialize(N0,tau,tmax,dt):
   return t, n_nuclei
 ```
 
-## Functions With Figures
+# Functions With Figures
