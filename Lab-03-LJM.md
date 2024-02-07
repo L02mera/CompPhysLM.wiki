@@ -28,7 +28,9 @@ print(f"The standard deviation for the random array is: {STd:.2f}")
 ## ODE'S
 Ordinary Differential Equations and they are equation that can be used to find a variable/function. "Ordinary" means only one variable you can find and "Differential Equation" is basically a equation with a derivative in it.  
 
-Solving the ODE $\frac{dN}{dt} = - \frac{N}{\tau}$:
+For example:
+
+Solving this ODE $\frac{dN}{dt} = - \frac{N}{\tau}$ to get $N(t)$:
 1. Separate variables
 $$\frac{dN}{N} = - \frac{dt}{\tau}$$
 2. Integrate
@@ -39,6 +41,7 @@ $$e^{ln(N/N_0)} = e^{-\frac{1}{\tau} t}$$
 $$N/N_0 = e^{-\frac{t}{\tau}}$$
 4. This gives the analytic solution to how the number of nuclei changes with time:
 $$N(t) = N_0 e^{-\frac{t}{\tau}}$$
+This function will be very important for testing whether or not the eulors method would work to get the same values
 ## Taylor Expansion
 A Taylor expansion is a mathematical representation of a function by an infinite series of polynomials around a point. From this, taylor expansion can be very useful for finding very precise calculations to a function that is very complex. 
 
@@ -52,7 +55,7 @@ $$N(t + Δt) ≈ N(t) - \frac{N}{\tau} \Delta t$$
 
 # Eulor's Method
 The function below will initialize the values for the number of surviving Uranium nuclei ($N_U$) changes with time.
-* The Should Be Input
+* The Input Should Be
   * N0 = initial number of nuclei
   * tau = decay half-life of the nuclei
   * tmax = how long to calculate N and time
@@ -71,8 +74,8 @@ def initialize(N0,tau,tmax,dt):
   n_nuclei[0] = N0
   return t, n_nuclei
 ```
-Below will bw the function implamneting eulors Method to the previous function intializing the varaibles. 
-*The function will include:
+Below will be the function implamenting Eulors Method to the previous function intializing the variables. 
+* The function will include:
   * input
     * time array, *t*
     * array containing the number of surviving nuclei at each time step, *n_nuclei*
@@ -83,13 +86,124 @@ Below will bw the function implamneting eulors Method to the previous function i
 * the function will
   * loop over arrays and calculate:
 
-  ```
+  ```python
   n_nuclei[i] = n_nuclei[i-1] - n_nuclei[i-1]/tau * dt
   t[i] = t[i-1] + dt
   ```  
 
 * return
   *  *t, n_nuclei* arrays
-that is how you can apply the Euler method to approximate the decline of Uranium atoms
+```python
+# write your calculate function here
+def calculate(t,n_nuclei,dt,tau):
+  i = 1
+  while i < len(t):
+    n_nuclei[i] = n_nuclei[i-1] - n_nuclei[i-1]/tau * dt
+    t[i] = t[i-1] + dt
+    i = i+1
+  return t,n_nuclei
+```
+That is how you can apply the Euler method to approximate the decline of Uranium atoms
+
+This code is to test the intialize and calculation function
+```python
+############################################################
+# This is your main program that will call the functions.
+############################################################
+
+
+
+# define initial values
+N0 = 100
+tau = 1
+tmax = 5
+dt = 0.05
+
+# call initialize function
+initialize(N0,tau,tmax,dt)
+
+# call your calculate function
+calculate(initialize(N0,tau,tmax,dt)[0],initialize(N0,tau,tmax,dt)[1],dt,tau)
+```
+Visualizing the data and putting into a plot was the next step for this lab:
+```python
+time = calculate(initialize(N0,tau,tmax,dt)[0], initialize(N0,tau,tmax,dt)[1], dt, tau)[0]
+num_nuc = calculate(initialize(N0,tau,tmax,dt)[0], initialize(N0,tau,tmax,dt)[1], dt, tau)[1]
+plt.plot(time,num_nuc,'ks')
+```
+This code then produced this plot below:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/76d54d08-81b2-40d5-afc4-8d6119ec0581)
+
 # Analytic Solution
+
+From the Original ODE example we used for Radioactive decay we were able to get hte $N(t)$ function which was $N(t) = N_0 e^{-\frac{t}{\tau}}$ and we compared the Analytic Solution with the eulors method function code. 
+
+```python
+# plot the number of nuclei versus time using black squares
+time = calculate(initialize(N0,tau,tmax,dt)[0], initialize(N0,tau,tmax,dt)[1], dt, tau)[0]
+num_nuc = calculate(initialize(N0,tau,tmax,dt)[0], initialize(N0,tau,tmax,dt)[1], dt, tau)[1]
+plt.plot(time,num_nuc,'ks')
+
+# plot the analytic solution using a solid black line
+y1 = N0*np.exp(-time/tau)
+plt.plot(time,y1,'r')
+```
+This code then produce this plot:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/4f6c5e2d-cc1e-41a4-9863-c7c0047cb450)
+
+As you can see the Eulor Method functions made from colab that is shown in the black sqaures were very close to the Analytic Solution that is shown as a red line. 
+
 # Effect of Time Step
+The code below showcases what happens to the results when configure the timesteps and you can see that the bigger the time steps the less accurate the results are to the Analytic Solution:
+
+```python
+# code to get number of nuclei and time for dt = 0.05 s
+dt2 = 0.05
+Z = calculate(initialize(N0,tau,tmax,dt2)[0],initialize(N0,tau,tmax,dt2)[1], dt2, tau)
+print(f"1. For dt = 0.05: time={Z[0]}, Nuclei={Z[1]}")
+# code to get number of nuclei and time for dt = 0.2 s
+dt3 = 0.2
+Z1 = calculate(initialize(N0,tau,tmax,dt3)[0],initialize(N0,tau,tmax,dt3)[1], dt3, tau)
+print(f"2. For dt = 0.2: time={Z1[0]}, Nuclei={Z1[1]}")
+# code to get number of nuclei and time for dt = 0.5 s
+dt4 = 0.5
+Z2 = calculate(initialize(N0,tau,tmax,dt4)[0],initialize(N0,tau,tmax,dt4)[1], dt4, tau)
+print(f"3. For dt = 0.2: time={Z2[0]}, Nuclei={Z2[1]}")
+```
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/5adba099-81cb-466b-b4d6-32877767f7da)
+
+You can see that the table gets smaller and smaller when the time steps gets bigger and bigger.
+
+
+
+Below will be the code and plot of the configure time steps which are all labeled differently in the plot legend:
+
+```python
+# code to plot the 3 different results
+p1t = calculate(initialize(N0,tau,tmax,dt2)[0], initialize(N0,tau,tmax,dt2)[1], dt2, tau)[0]
+p1nuc = calculate(initialize(N0,tau,tmax,dt2)[0], initialize(N0,tau,tmax,dt2)[1], dt2, tau)[1]
+plt.plot(p1t,p1nuc,'ks',label='dt = 0.05')
+
+
+p2t = calculate(initialize(N0,tau,tmax,dt3)[0], initialize(N0,tau,tmax,dt3)[1], dt3, tau)[0]
+p2nuc = calculate(initialize(N0,tau,tmax,dt3)[0], initialize(N0,tau,tmax,dt3)[1], dt3, tau)[1]
+plt.plot(p2t,p2nuc,'yo',label='dt = 0.2')
+
+
+p3t = calculate(initialize(N0,tau,tmax,dt4)[0], initialize(N0,tau,tmax,dt4)[1], dt4, tau)[0]
+p3nuc = calculate(initialize(N0,tau,tmax,dt4)[0], initialize(N0,tau,tmax,dt4)[1], dt4, tau)[1]
+plt.plot(p3t,p3nuc,'c*',label='dt = 0.5')
+
+# code to plot the analytic solution
+y1 = N0*np.exp(-time/tau)
+plt.plot(time,y1,'r',label='Analytic Solution')
+plt.xlabel('Time')
+plt.ylabel('Number of Nucleis')
+plt.legend()
+```
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/7e1a8c9b-8f08-4f39-9b82-a1b838f59223)
+
