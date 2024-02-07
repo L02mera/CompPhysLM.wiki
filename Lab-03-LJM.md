@@ -8,22 +8,7 @@ In the beginning of the lab we first had a little lecture/refresh on taylor seri
 
 
 
-# Background (Radioactive Decay, ODE's)
-ODE'S are Ordinary Differential Equations and they are equation that can be used to find a variable/function. "Ordinary" means only one variable you can find and "Differential Equation" is basically a equation with a derivative in it. 
-
-Solving the ODE $\frac{dN}{dt} = - \frac{N}{\tau}$:
-1. Separate variables
-$$\frac{dN}{N} = - \frac{dt}{\tau}$$
-2. Integrate
-$$\int_{N_0}^N \frac{dN}{N} = - \int_0^t \frac{dt}{\tau}$$
-$$ln(N/N_0) = -\frac{1}{\tau} t$$
-3. Raise each side to the exponential
-$$e^{ln(N/N_0)} = e^{-\frac{1}{\tau} t}$$
-$$N/N_0 = e^{-\frac{t}{\tau}}$$
-4. This gives the analytic solution to how the number of nuclei changes with time:
-$$N(t) = N_0 e^{-\frac{t}{\tau}}$$
-
-
+# Background
 The little function refresher was to find the mean and STD from random arrays:
 ``` python
 def myfunc1(x):
@@ -40,15 +25,33 @@ A = myfunc1(myvalues)
 STd = A[1]
 print(f"The standard deviation for the random array is: {STd:.2f}")
 ```
+## ODE'S
+Ordinary Differential Equations and they are equation that can be used to find a variable/function. "Ordinary" means only one variable you can find and "Differential Equation" is basically a equation with a derivative in it.  
 
-# Eulor's Method
+Solving the ODE $\frac{dN}{dt} = - \frac{N}{\tau}$:
+1. Separate variables
+$$\frac{dN}{N} = - \frac{dt}{\tau}$$
+2. Integrate
+$$\int_{N_0}^N \frac{dN}{N} = - \int_0^t \frac{dt}{\tau}$$
+$$ln(N/N_0) = -\frac{1}{\tau} t$$
+3. Raise each side to the exponential
+$$e^{ln(N/N_0)} = e^{-\frac{1}{\tau} t}$$
+$$N/N_0 = e^{-\frac{t}{\tau}}$$
+4. This gives the analytic solution to how the number of nuclei changes with time:
+$$N(t) = N_0 e^{-\frac{t}{\tau}}$$
+## Taylor Expansion
+A Taylor expansion is a mathematical representation of a function by an infinite series of polynomials around a point. From this, taylor expansion can be very useful for finding very precise calculations to a function that is very complex. 
+
+## Euler Method
+The Euler method is a numerical procedure used to approximate the solution to ordinary differential equations (ODEs). Using taylor epansion from the subsection above, we were able to implament it into the original ODE.
+
 Taylor Expansion for $N(t)$ as
 $$N(t + Δt) ≈ N(t) + \frac{dN}{dt} \Delta t$$
 We can then substitute $\frac{dN}{dt} = - \frac{N}{\tau}$ to get
 $$N(t + Δt) ≈ N(t) - \frac{N}{\tau} \Delta t$$
 
-The function below will initialize the values for the future Eulor method function
-
+# Eulor's Method
+The function below will initialize the values for the number of surviving Uranium nuclei ($N_U$) changes with time.
 * The Should Be Input
   * N0 = initial number of nuclei
   * tau = decay half-life of the nuclei
@@ -68,5 +71,25 @@ def initialize(N0,tau,tmax,dt):
   n_nuclei[0] = N0
   return t, n_nuclei
 ```
+Below will bw the function implamneting eulors Method to the previous function intializing the varaibles. 
+*The function will include:
+  * input
+    * time array, *t*
+    * array containing the number of surviving nuclei at each time step, *n_nuclei*
+    * dt
+    * tau
 
-# Functions With Figures
+
+* the function will
+  * loop over arrays and calculate:
+
+  ```
+  n_nuclei[i] = n_nuclei[i-1] - n_nuclei[i-1]/tau * dt
+  t[i] = t[i-1] + dt
+  ```  
+
+* return
+  *  *t, n_nuclei* arrays
+that is how you can apply the Euler method to approximate the decline of Uranium atoms
+# Analytic Solution
+# Effect of Time Step
