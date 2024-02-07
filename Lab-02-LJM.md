@@ -1,10 +1,10 @@
-# Goal Of The Lab
+# Goal
 
 The goal for this lab was to learn the very important lessons on how to visualize data from files and working with them in plots or functions.
 
 # Summary
 
-During this lab we started off learning the basics for modulo and using it for the first time in a function to identify odd or even numbers. After doing this, we then went on to taking a text file with data and used it to plot graphs to visualize. We then started to get into polar plot and plotted graphs that involved theta and trig functions in a different way using polar coordinates. After this, we got into displaying a image on a figure and we had to upload a random image to a figure and in te "Displaying Image" section of this wiki you can see a picture of the dog I put in the figure. In the next section of the colab we learned how to set a fitted straight line on a plot which you can see below. After this we learned how to create and configure histogram graphs, while the input is random from a random tool integrated in the plot code you can see below. We then got into using subplot and learning the basics of it to plot 4 different plots in one figure and combining 3 function in the last plot showcased below as well. Lastly we were able to look at a little snippet of 3d graph. 
+During this lab we started off learning the basics for modulo and using it for the first time in a function to identify odd or even numbers. After doing this, we then went on to taking a text file with data and used it to plot graphs to visualize. We then started to get into polar plot and plotted graphs that involved theta and trig functions in a different way using polar coordinates. After this, we got into displaying a image on a figure and we had to upload a random image to a figure and in te "Displaying Image" section of this wiki you can see a picture of the dog I put in the figure. In the next section of the colab we learned how to set a fitted straight line on a plot. After this we learned how to create and configure histogram graphs, while the input is random from a random tool integrated in the plot code. We then got into using subplot and learning the basics of it to plot 4 different plots in one figure and combining 3 function in the last plot. Lastly we were able to look at a little snippet of 3d graph. 
 
 # Modulos
 basic lesson on modulo in a function:
@@ -20,7 +20,7 @@ def oddeven(x):
 ```
 
 # Plotting From A File
-"!wget" is used to download the data and used for the plot below:
+"!wget" is used to download the data and used for the plot:
 ```python
 !wget http://www-personal.umich.edu/~mejn/cp/data/stars.txt
 
@@ -45,7 +45,7 @@ plt.xlim(0,13000)
 # limit the x range uto (-5,20) using plt.ylim()
 plt.ylim(-5,20)
 
-# invert the x axis so that high lumonisities are on the left
+# invert the x axis so that high luminosities are on the left
 ax = plt.gca()
 ax.invert_xaxis()
 
@@ -91,7 +91,7 @@ Using polar coordinates in a function to create a plot:
 r = np.arange(0, 2, 0.01)
 # create an array of angles, theta, that is 2*np.pi*r
 theta= 2*np.pi*r
-# the main plotting commands are in place below
+# the main plotting commands are in place
 fig, ax = plt.subplots(subplot_kw={'projection': 'polar'})
 ax.plot(theta, r)
 ax.set_rmax(2)
