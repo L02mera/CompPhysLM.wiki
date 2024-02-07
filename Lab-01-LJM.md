@@ -1,4 +1,4 @@
-# Goal Of The Lab 
+# Goal
 
 the purpose of this lab was to mainly refresh our minds on python code in colab
 
