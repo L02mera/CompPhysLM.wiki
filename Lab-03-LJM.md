@@ -4,7 +4,7 @@ The goal for this lab was to learn about Eulor's Method and create the method th
 
 # Summary
 
-In the beginning of the lab we first had a little lecture/refresh on taylor series and series in general, but then we got into Eulors Method and it basically gave us the basis for what we need to do for the lab itself. When we started the lab we first had a small function problem to do for a little refresher on function which is shown below. During the prelecture in the beginning of class we also had a brief explanation of Ordinary Differential Equation and we solved the equation  $\frac{dN}{dt} = - \frac{N}{\tau}$  from using separable Differential Equation. We then got into Eulors Method which is $N(t + Δt) ≈ N(t) + \frac{dN}{dt} \Delta t$ and implementing the taylor expansions derived from the first ODE which is all shown below in the Eulors Method section. We then used these answers to put in colab code and have it working as if its a Eulor's Method calculator. Once we had these functions working with correct values, we got into visualizing the data with configure the $dt$ variable and plotting each one of the $dt$ trials in one plot which is all shown below.  
+In the beginning of the lab we first had a little lecture/refresh on taylor series and series in general, but then we got into Eulor's Method and it basically gave us the basis for what we need to do for the lab itself. When we started the lab we first had a small function problem to do for a little refresher on function which is shown. During the prelecture in the beginning of class we also had a brief explanation of Ordinary Differential Equation and we solved the equation  $\frac{dN}{dt} = - \frac{N}{\tau}$  from using separable Differential Equation. We then got into Eulor's Method which is $N(t + Δt) ≈ N(t) + \frac{dN}{dt} \Delta t$ and implementing the taylor expansions derived from the first ODE which is all shown in the Eulor's Method section. We then used these answers to put in colab code and have it working as if its a Eulor's Method calculator. Once we had these functions working with correct values, we got into visualizing the data with configure the $dt$ variable and plotting each one of the $dt$ trials in one plot.  
 
 
 
@@ -41,12 +41,12 @@ $$e^{ln(N/N_0)} = e^{-\frac{1}{\tau} t}$$
 $$N/N_0 = e^{-\frac{t}{\tau}}$$
 4. This gives the analytic solution to how the number of nuclei changes with time:
 $$N(t) = N_0 e^{-\frac{t}{\tau}}$$
-This function will be very important for testing whether or not the eulors method would work to get the same values
+This function will be very important for testing whether or not the Eulor's method would work to get the same values
 ## Taylor Expansion
 A Taylor expansion is a mathematical representation of a function by an infinite series of polynomials around a point. From this, taylor expansion can be very useful for finding very precise calculations to a function that is very complex. 
 
 ## Euler Method
-The Euler method is a numerical procedure used to approximate the solution to ordinary differential equations (ODEs). Using taylor epansion from the subsection above, we were able to implament it into the original ODE.
+The Euler method is a numerical procedure used to approximate the solution to ordinary differential equations (ODEs). Using taylor epansion from the subsection above, we were able to implement it into the original ODE.
 
 Taylor Expansion for $N(t)$ as
 $$N(t + Δt) ≈ N(t) + \frac{dN}{dt} \Delta t$$
@@ -54,7 +54,7 @@ We can then substitute $\frac{dN}{dt} = - \frac{N}{\tau}$ to get
 $$N(t + Δt) ≈ N(t) - \frac{N}{\tau} \Delta t$$
 
 # Eulor's Method
-The function below will initialize the values for the number of surviving Uranium nuclei ($N_U$) changes with time.
+The function will initialize the values for the number of surviving Uranium nuclei ($N_U$) changes with time.
 * The Input Should Be
   * N0 = initial number of nuclei
   * tau = decay half-life of the nuclei
@@ -74,7 +74,7 @@ def initialize(N0,tau,tmax,dt):
   n_nuclei[0] = N0
   return t, n_nuclei
 ```
-Below will be the function implamenting Eulors Method to the previous function intializing the variables. 
+The function implementing Eulor's Method to the previous function initializing the variables. 
 * The function will include:
   * input
     * time array, *t*
@@ -105,7 +105,7 @@ def calculate(t,n_nuclei,dt,tau):
 ```
 That is how you can apply the Euler method to approximate the decline of Uranium atoms
 
-This code is to test the intialize and calculation function
+This code is to test the initialize and calculation function
 ```python
 ############################################################
 # This is your main program that will call the functions.
@@ -131,13 +131,13 @@ time = calculate(initialize(N0,tau,tmax,dt)[0], initialize(N0,tau,tmax,dt)[1], d
 num_nuc = calculate(initialize(N0,tau,tmax,dt)[0], initialize(N0,tau,tmax,dt)[1], dt, tau)[1]
 plt.plot(time,num_nuc,'ks')
 ```
-This code then produced this plot below:
+This code then produced this plot:
 
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/76d54d08-81b2-40d5-afc4-8d6119ec0581)
 
 # Analytic Solution
 
-From the Original ODE example we used for Radioactive decay we were able to get hte $N(t)$ function which was $N(t) = N_0 e^{-\frac{t}{\tau}}$ and we compared the Analytic Solution with the eulors method function code. 
+From the Original ODE example we used for Radioactive decay we were able to get the $N(t)$ function which was $N(t) = N_0 e^{-\frac{t}{\tau}}$ and we compared the Analytic Solution with the Eulor's Method function code. 
 
 ```python
 # plot the number of nuclei versus time using black squares
@@ -153,10 +153,10 @@ This code then produce this plot:
 
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/4f6c5e2d-cc1e-41a4-9863-c7c0047cb450)
 
-As you can see the Eulor Method functions made from colab that is shown in the black sqaures were very close to the Analytic Solution that is shown as a red line. 
+As you can see the Eulor's Method functions made from colab that is shown in the black sqaures were very close to the Analytic Solution that is shown as a red line. 
 
 # Effect of Time Step
-The code below showcases what happens to the results when configure the timesteps and you can see that the bigger the time steps the less accurate the results are to the Analytic Solution:
+The code showcases what happens to the results when configure the timesteps and you can see that the bigger the time steps the less accurate the results are to the Analytic Solution:
 
 ```python
 # code to get number of nuclei and time for dt = 0.05 s
@@ -179,7 +179,7 @@ You can see that the table gets smaller and smaller when the time steps gets big
 
 
 
-Below will be the code and plot of the configure time steps which are all labeled differently in the plot legend:
+The code and plot of the configure time steps which are all labeled differently in the plot legend:
 
 ```python
 # code to plot the 3 different results
@@ -201,7 +201,7 @@ plt.plot(p3t,p3nuc,'c*',label='dt = 0.5')
 y1 = N0*np.exp(-time/tau)
 plt.plot(time,y1,'r',label='Analytic Solution')
 plt.xlabel('Time')
-plt.ylabel('Number of Nucleis')
+plt.ylabel('Number of Nuclei's')
 plt.legend()
 ```
 
