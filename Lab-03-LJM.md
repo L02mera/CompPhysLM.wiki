@@ -371,4 +371,116 @@ This code then plots this:
 
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/b493a104-22bd-47d5-a916-603bf8401ecc)
 
+## Adding Air Resistance
 
+We will make our model for the cyclist more realistic by adding the effects of air resistance.  We model the air resistance as having a quadratic dependence on velocity:
+$$ F_{drag} = -B_2 v^2$$
+where $B_2 = \frac{1}{2} C \rho A$.
+* C = constant.  Set this equal to 0.5
+* rho is the density of air.  Set this to 1.225 kg/m$^3$ for the density of air at sea level.
+* A is the cross-sectional area of the cyclist, and we will use 0.33 m$^2$
+
+Writing a function called **accel_resist**
+
+* input
+  * $P$ - power output of cyclist
+  * $m$ - mass
+  * $v$ - velocity
+  * B2 - coefficient of air resistance
+
+* function will calculate acceleration as
+$$ a = \frac{P}{mv} - \frac{B_2}{m} v^2 $$
+
+* return
+  * $a$ - acceleration
+
+```python
+# your accel_resist function here
+def accel_resist(P,m,v,B2):
+  a = (P/(m*v))-((B2/m)*v**2)
+  return a
+```
+**New Calculate Function**
+
+The function is called **calculate_resist** that will do the following.
+
+* input
+  * t - time array
+  * v - velocity array
+  * dt - time step
+  * P - power output of cyclist
+  * m - mass of cyclist
+  * B2 - coefficient of air resistance
+* function should
+  * calculate velocity and time arrays using Euler method
+  ```python
+  v[i] = v[i-1] + accel_resist(P,m,v[i-1],B2) * dt
+  t[i] = t[i-1] + dt
+  ```
+* return
+  * time and velocity arrays
+
+```python
+def calculate_resist(t,v,dt,P,m,B2):
+  for i in range(1,len(t)):
+    v[i] = v[i-1] + accel_resist(P,m,v[i-1],B2) * dt
+    t[i] = t[i-1] + dt
+  return t,v
+```
+
+**Running the code with an example**
+
+```python
+############################################################
+# This is your main program that will call the functions.
+############################################################
+
+# set up variables
+
+P = 400
+m = 70
+v0 = 4
+dt = 0.1
+tmax = 200
+rho = 0.5
+C = 1.225
+A = 0.33
+
+# calculate B2
+B2 = (1/2)*C*rho*A
+
+# call intialize, save output as t,v
+t,v = initialize(v0,tmax,dt)
+# calculate the Euler method with no air resistance
+# save output as tnoair, vnoair
+tnoair,vnoair = calculate(t,v,dt,P,m)
+
+# call intialize, save output as t,v
+t,v = initialize(v0,tmax,dt)
+# calculate the Euler method WITH air resistance
+# save output as tair, vair
+tair, vair= calculate_resist(t,v,dt,P,m,B2)
+
+###############################################################
+# PLOT YOUR RESULTS
+###############################################################
+
+# open a figure, and make your figure size (6,6)
+plt.figure(figsize=(6,6))
+# plot velocity with no air resistance vs time with a solid line
+plt.plot(tnoair,vnoair,'k-',label='No air resistance')
+# plot velocity with air resistance vs time with a dashed line
+plt.plot(tair,vair,'k--',label='with air resistance')
+# be sure to label the x and y axes
+plt.xlabel('Time(sec)')
+plt.ylabel('Velocity(m/s)')
+# include a legend and figure title
+plt.title('Velocity air and no air resistance plot')
+plt.legend()
+```
+
+This would then produce this plot:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/f97d6343-24e6-459b-96f5-59e99f61c55c)
+
+The plots shows the big change when air resistance is involved
