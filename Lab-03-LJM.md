@@ -208,7 +208,7 @@ plt.legend()
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/7e1a8c9b-8f08-4f39-9b82-a1b838f59223)
 
 ## Air Resistance 
-(2/7) wednesday class went over a 2d motion physics problem of a object moving to the right without air resistance and with air resistance. We went over how air resistance was done mathematically first on paper and then we would apply it to the Eulor's Method code and plotted to visualize the data. First when starting the coding assignment we went over a quick little problem for another refresher. 
+(2/7) wednesday class went over a 2d motion physics problem of a object moving to the right without air resistance and with air resistance. We went over how air resistance was done mathematically first on paper and then we would apply it to the Eulor's Method code and plotted to visualize the data. First when starting the coding assignment we went over a quick little problem for another refresher. This is why Eulor's Method is useful for solving differential equations when analytical solutions are impractical. In more difficult scenarios with varying forces, the method can still be applied by incorporating these forces into the iterative process. The accuracy of the results depends on the size of the timestep, with smaller timesteps generally yielding more accurate solutions at the expense of increased computational cost. Choosing an appropriate timestep involves balancing accuracy and computational efficiency, often through experimentation or employing adaptive timestep control techniques.
 
 ```python
 def req_parallel(rlist):
@@ -246,7 +246,7 @@ REQ = req_parallel(RESARRAY)
 I = V_batt / REQ
 print(f"The current is: {I}")
 ```
-## Modeling Motion (no air resistance) 
+## Modeling Motion
 
 To start off simply, let's model the motion of a bicyclist without air resistance.
 
