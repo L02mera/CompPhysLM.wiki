@@ -207,3 +207,168 @@ plt.legend()
 
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/7e1a8c9b-8f08-4f39-9b82-a1b838f59223)
 
+## Air Resistance 
+(2/7) wednesday class went over a 2d motion physics problem of a object moving to the right without air resistance and with air resistance. We went over how air resistance was done mathematically first on paper and then we would apply it to the Eulor's Method code and plotted to visualize the data. First when starting the coding assignment we went over a quick little problem for another refresher. 
+
+```python
+def req_parallel(rlist):
+  Req = 0
+  for i in range(len(rlist)):
+    Req = Req + ((1)/rlist[i] )
+  return 1/Req
+
+Res1 = [10,10,10]
+
+assert req_parallel(Res1) == 3.333333333333333
+
+print(f"3 resistors with 10 ohms in it {Res1} gives me a resistor equivalent of {req_parallel(Res1):.2f}")
+
+
+
+* define your variables:
+  * the values of $R_1, R_2, R_3$ based on the values in the picture
+  * the battery voltage $V_{batt}$
+* create an array with the values of the resistors.
+* use your function to calculate the equivalent resistance, and save the output of your function as $Req$.
+* Use Ohm's law to determine the current being drawn from the battery.
+* Print out the current using a descriptive print statement.  Only print out 3 significant figures.
+
+
+R1 = 10000
+R2 = 2000
+R3 = 1000
+V_batt = 9
+
+RESARRAY = [R1,R2,R3]
+
+REQ = req_parallel(RESARRAY)
+
+I = V_batt / REQ
+print(f"The current is: {I}")
+```
+## Modeling Motion (no air resistance) 
+
+To start off simply, let's model the motion of a bicyclist without air resistance.
+
+We can increment velocity at each time step if we know the acceleration:
+
+$$v_{i+1} = v_i + a \Delta t$$
+
+
+In class we showed that we can determine the velocity of a bicyclist based on their power output $P$ and mass $m$ by combining the relations $a = \frac{F}{m}$ and $P = F v$:
+
+$$ v_{i+1} = v_i + a \Delta t $$
+
+$$ v_{i+1} = v_i + \frac{F}{m} \Delta t $$
+
+$$ v_{i+1} = v_i + \frac{P}{m v_i} \Delta t $$
+
+## Acceleration function
+
+Writing a function called **acceleration** that will do the following.
+
+* input
+  * $P$ - power output of cyclist
+  * $m$ - mass of the cyclist and bicycle
+  * $v$ - velocity
+
+* function will calculate acceleration as
+$$ a = \frac{P}{mv} $$
+
+* return
+  * $a$ - acceleration
+
+```python
+def acceleration(P,m,v):
+  a = P / (m * v)
+  return a
+```
+## Initialize Function
+
+* input
+  * v0 - initial velocity
+  * tmax - total time to run simulation
+  * dt - time step
+* function should
+  * calculate the number of steps nsteps as tmax/dt
+  * make sure nsteps is an integer
+  * set up arrays for velocity (v) and time (t) using `v=np.zeros(nsteps)`
+  * set the first element of the velocity array to v0
+* return
+  * time and velocity arrays
+
+```python
+def initialize(v0,tmax,dt):
+  nsteps = int(tmax/dt)
+  v=np.zeros(nsteps)
+  t=np.zeros(nsteps)
+  v[0]=v0
+  return t,v
+```
+
+## Calculate Function
+
+Write a function called **calculate** that will do the following.
+
+* input
+  * t - time array
+  * v - velocity array
+  * dt - time step
+  * P - power output of cyclist
+  * m - mass of cyclist
+* function should
+  * calculate velocity and time arrays using Euler method
+  ```python
+  v[i] = v[i-1] + acceleration(P,m,v[i-1]) * dt
+  t[i] = t[i-1] + dt
+  ```
+* return
+  * time and velocity arrays
+
+```python
+
+def calculate(t,v,dt,P,m):
+  for i in range(1,len(t)):
+    v[i] = v[i-1] + acceleration(P,m,v[i-1]) * dt
+    t[i] = t[i-1] + dt
+  return t,v
+```
+
+**Running your code**
+
+Set the power output of the rider to 400 Watts.  Set the mass to 70 kg, and the initial velocity to 4 m/s.  Set the time step to 0.1 seconds, and run the calculation out to 200 seconds.
+
+```python
+############################################################
+# This is your main program that will call the functions.
+############################################################
+
+
+# define variables and initial conditions
+
+P = 400
+m = 70
+v0 = 4
+dt = 0.1
+tmax = 200
+
+# call initialize and save output as t,v
+
+t , v = initialize(v0,tmax,dt)
+# call calculate, and save output as tnoair,vnoair
+tnoair,vnoair = calculate(t,v,dt,P,m)
+
+# plot velocity vs time with a line
+plt.plot(tnoair,vnoair,'k-',label='Acceleration')
+# be sure to label the x and y axes
+plt.xlabel('Time no air')
+plt.ylabel('V no air')
+# include a legend and figure title
+plt.legend()
+plt.title('Acceleration plot')
+```
+This code then plots this:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/b493a104-22bd-47d5-a916-603bf8401ecc)
+
+
