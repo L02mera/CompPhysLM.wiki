@@ -210,6 +210,18 @@ plt.legend()
 ## Air Resistance 
 (2/7) wednesday class went over a 2d motion physics problem of a object moving to the right without air resistance and with air resistance. We went over how air resistance was done mathematically first on paper and then we would apply it to the Eulor's Method code and plotted to visualize the data. First when starting the coding assignment we went over a quick little problem for another refresher. This is why Eulor's Method is useful for solving differential equations when analytical solutions are impractical. In more difficult scenarios with varying forces, the method can still be applied by incorporating these forces into the iterative process. The accuracy of the results depends on the size of the timestep, with smaller timesteps generally yielding more accurate solutions at the expense of increased computational cost. Choosing an appropriate timestep involves balancing accuracy and computational efficiency, often through experimentation or employing adaptive timestep control techniques.
 
+
+
+
+* define your variables:
+  * the values of $R_1, R_2, R_3$ based on the values in the picture
+  * the battery voltage $V_{batt}$
+* create an array with the values of the resistors.
+* use your function to calculate the equivalent resistance, and save the output of your function as $Req$.
+* Use Ohm's law to determine the current being drawn from the battery.
+* Print out the current using a descriptive print statement.  Only print out 3 significant figures.
+
+
 ```python
 def req_parallel(rlist):
   Req = 0
@@ -222,17 +234,6 @@ Res1 = [10,10,10]
 assert req_parallel(Res1) == 3.333333333333333
 
 print(f"3 resistors with 10 ohms in it {Res1} gives me a resistor equivalent of {req_parallel(Res1):.2f}")
-
-
-
-* define your variables:
-  * the values of $R_1, R_2, R_3$ based on the values in the picture
-  * the battery voltage $V_{batt}$
-* create an array with the values of the resistors.
-* use your function to calculate the equivalent resistance, and save the output of your function as $Req$.
-* Use Ohm's law to determine the current being drawn from the battery.
-* Print out the current using a descriptive print statement.  Only print out 3 significant figures.
-
 
 R1 = 10000
 R2 = 2000
@@ -273,7 +274,7 @@ Writing a function called **acceleration** that will do the following.
   * $v$ - velocity
 
 * function will calculate acceleration as
-$$ a = \frac{P}{mv} $$
+$$a = \frac{P}{mv}$$
 
 * return
   * $a$ - acceleration
@@ -374,7 +375,7 @@ This code then plots this:
 ## Adding Air Resistance
 
 We will make our model for the cyclist more realistic by adding the effects of air resistance.  We model the air resistance as having a quadratic dependence on velocity:
-$$ F_{drag} = -B_2 v^2$$
+$$F_{drag} = -B_2 v^2$$
 where $B_2 = \frac{1}{2} C \rho A$.
 * C = constant.  Set this equal to 0.5
 * rho is the density of air.  Set this to 1.225 kg/m$^3$ for the density of air at sea level.
