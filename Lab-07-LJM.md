@@ -265,33 +265,35 @@ The Area Of the Gaussian function is: 0.68269
 
 ```python
 # your monte carlo function here
-def mcintegrate(x,y,visualize=False):
+def mcintegrate(visualize=False):
   xrandom = np.random.uniform(low=-2,high=2,size=10000)
   yrandom = np.random.uniform(low=0,high=2,size=10000)
-  Area = 0
-  bluex = []
-  bluey = []
-  redx = []
-  redy = []
+  XVals = np.linspace(-2,2,10000)
+  YVals = mycircle(XVals)
   if visualize == True:
-    for i in range (len(x)):
+    bluex = []
+    bluey = []
+    redx = []
+    redy = []
+    for i in range (0,len(xrandom)):
       ytest = mycircle(xrandom[i])
-      if yrandom[i] > ytest:
-        redy.append(yrandom[i])
-        redx.append(xrandom[i])
-      elif yrandom[i] < ytest:
-        bluey.append(yrandom[i])
+      if yrandom[i] < ytest:
         bluex.append(xrandom[i])
+        bluey.append(yrandom[i])
+      elif yrandom[i] > ytest:
+        redx.append(xrandom[i])
+        redy.append(yrandom[i])
+
+    Ngood = np.sum(len(bluex))+ np.sum(len(bluey))
+    Nbad =  np.sum(len(redx)) + np.sum(len(redy))
+    Area = ((Ngood)/(Ngood+Nbad)) * 8
     plt.plot(redx,redy,'ro',label='bad')
     plt.plot(bluex,bluey,'bo',label='good')
-    plt.plot(x,y,'k',linewidth=4,label='Function')
-    plt.title('Monte Carlo Function Plot')
+    plt.plot(XVals,YVals,'k',linewidth=4,label='Function')
+    plt.title(f'Monte Carlo Function Plot with the Area as: {Area}')
     plt.xlabel('X values')
     plt.ylabel('Y values')
     plt.legend()
-    Ngood = np.sum(bluex) + np.sum(bluey)
-    Nbad = np.sum(redx) + np.sum(redy)
-    Area = (Ngood/(Ngood+Nbad))
     return Area
 ```
 
@@ -302,14 +304,13 @@ def mcintegrate(x,y,visualize=False):
 
 ```python
 # your code to calculate the area of a half circle using monte carlo
-XVals = np.linspace(-2,2,10000)
-YVals = mycircle(XVals)
-mcintegrate(XVals,YVals,visualize=True)
+mcintegrate(visualize=True)
 ```
 
-This code then Outputs this plot:
+This code then outputs a plot that has a different area every time from the randomness
 
-![image](https://github.com/L02mera/CompPhysLM/assets/135058438/7c599ea1-506f-42d4-ad51-a8fe4174aaf1)
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/44de0f22-c009-4fdb-a22f-41f2d96d22b4)
+
 
 
 
