@@ -137,11 +137,11 @@ Frequencies that have amplitude coefficient > 0.10 are the frequencies from 0 to
 
 * How do these frequecies relate to the frequencies of the three waves that you used to create ```sumwave```?
 
-***WIKI WRITE UP***
+The significant frequencies observed in the Fourier transform of the sum wave correspond to the frequencies of the three individual cosine functions used to create it, namely π/T, 2π/T, and 4π/T. This relationship reaffirms the fundamental principle of Fourier analysis, demonstrating that complex signals can be decomposed into simpler sinusoidal components, each contributing to distinct frequency peaks in the spectrum. Thus, the frequencies identified in the Fourier transform directly relate to the angular frequencies of the constituent cosine waves, providing insight into the frequency content of the composite waveform.
 
 * How does the amplitude of the Fourier coefficients relate to the amplitude of the three cosine waves that were summed to create ```sumwave```?
 
-***WIKI WRITE UP***
+The amplitude of the Fourier coefficients reflects the contribution of each frequency component to the overall signal. In the case of the three cosine waves summed to create ```sumwave```, the amplitudes of the Fourier coefficients would be proportional to the amplitudes of the individual cosine waves, indicating their respective magnitudes and contributions to the composite waveform.
 
 
 # Analyzing the Periodicity in Sunspots
