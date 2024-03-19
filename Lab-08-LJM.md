@@ -5,7 +5,7 @@ The goal of today's lab is to develop some intuition for Fourier transforms with
 
 # Summary
 
-
+In this lab, we explored the application of Fourier transforms in analyzing musical signals to understand their frequency components and characteristics. By generating composite waveforms from summed cosine functions with varying frequencies, amplitudes, and phase shifts, we gained insight into the decomposition of complex signals into simpler sinusoidal components. Analyzing the frequency spectra of trumpet and piano signals revealed distinct sound characteristics, with the trumpet exhibiting a dominant fundamental frequency and pronounced harmonics indicative of its bright and piercing sound, while the piano displayed a more balanced distribution of harmonics, suggesting a richer and more resonant tone. Fourier transform results enabled us to identify the musical notes played by each instrument, with the trumpet producing a C6 note and the piano playing a C5 note. Additionally, analysis of sunspot data showcased the versatility of Fourier transforms in detecting periodic patterns and trends in real-world datasets. Overall, this lab provided valuable insights into the application of Fourier transforms in signal analysis, highlighting their importance in understanding the complex frequency content of musical signals and other phenomena.
 
 # Imports
 
