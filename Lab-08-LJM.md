@@ -215,9 +215,197 @@ plt.title('Power Versus Frequency')
 ```
 
 this then plots:
-+
+
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/b85827c1-3c80-47fc-890b-a07241fe169c)
 
 
+Then doin the next thing:
+
+```python
+# copy code from part 2 to convert the output of fft
+Y2 = fft(ydat)
+
+n1=len(xdat)
+
+power = np.abs(Y2[1:int(n1/2)])/(n1/2+1)# the power
+
+# the following code converts the time array to a frequency array
+TMAX = (xdat[1]-xdat[0])*(n1-1)
+df = 1/TMAX # this is the lowest frequency we can sample
+frequency=np.arange(int(n1/2))*df
+
+# convert the frequency to period: period = 1/frequency
+period = 1/frequency[0:-1]
+
+# plot the power versus period, rather than versus frequency
+plt.plot(period/12,power,'bo')
+plt.grid()
+plt.xlabel("Period (Years)")
+plt.ylabel("Power(W)")
+plt.title('Power Versus Period')
+plt.xlim(0,20)
+```
+
+This then plots:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/6697b791-67a0-4dfc-8dcb-e396eaa8dbb0)
 
 
+
+Comparing the dominant period derived from Fourier coefficients with the estimated period from the graph of sunspot activity provides validation of the analysis. If these periods closely align, it suggests consistency between visual observations and mathematical findings. Furthermore, comparing the identified period with the known value of the solar cycle period offers additional confirmation of the accuracy of the Fourier analysis, reinforcing the reliability of the results.
+
+# Square wave from cosine functions
+
+Almost every wave can be represented as a series of sine/cosine functions. THe purpose of this is to create a square wave, the frequency and amplitudes of successive waves must decrease in a specific pattern. The basics of what you should do are listed in the cell below.
+
+My code is below:
+
+```python
+T = 1# Period is 1 sec
+a0 = 1 # no DC offset
+w0 = 2*np.pi/T
+
+t = np.linspace(0,4,300)
+plt.figure(figsize = (10,10))
+sumwave = np.zeros(len(t))
+# try adding 50 sine functions together
+for i in range(1,100,2):
+  # compute a new sine function
+  y = a0/i * np.sin(i*t*w0)
+  # plot the sine versus time
+  plt.plot(t,y)
+  # add the new function to the sum
+  sumwave += y
+# plot the sumwave vs time
+plt.plot(t,sumwave,'k',label='Sum Of The Sine Functions')
+plt.xlabel('Time')
+plt.ylabel('Y Values')
+plt.title('Square Wave Function')
+plt.legend()
+```
+this then made this plot:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/0e753201-9dd6-4486-ab33-3e041ed42c64)
+
+
+#  Sound of Musical Instruments
+
+
+* I used wget to download two sound files that represent the same note played on the piano and trumpet.
+  * http://www-personal.umich.edu/~mejn/cp/data/piano.txt
+  * http://www-personal.umich.edu/~mejn/cp/data/trumpet.txt
+
+* I alos plotted both of the waveforms on the same figure with one column and two rows.
+
+This is then what i got for my code:
+```python
+# wget files
+!wget http://www-personal.umich.edu/~mejn/cp/data/piano.txt
+!wget http://www-personal.umich.edu/~mejn/cp/data/trumpet.txt
+
+# load files
+piano = np.loadtxt('piano.txt')
+trumpet = np.loadtxt('trumpet.txt')
+```
+
+to Visualizing this i then have:
+
+```python
+# plot the waveforms
+plt.figure(figsize=(15,5))
+plt.subplot(1,3,1)
+plt.plot(piano,'k')
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.title('Piano')
+
+plt.subplot(1,3,2)
+plt.plot(trumpet,'y')
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.title('Trumpet')
+
+plt.subplot(1,3,3)
+plt.plot(piano,'k')
+plt.plot(trumpet,'y')
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.title('Piano And Trumpet In One')
+```
+
+this then plotted:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/e35c9a9a-2de3-463d-b79e-42398237000a)
+
+
+## Analyze the frequency spectrum
+
+Then loaded piano and trumpet files through the `fft` function. Both waveforms were recorded at the industry standard rate of 44,100 samples per second.  This means we can calculate `Tmax` as:
+```python
+Tmax = len(piano)/44100 # Tmax in seconds
+```
+
+Then i coded up 
+```python
+# compute the Fourier transform
+Y3 = fft(piano)
+n2=len(piano)
+power = abs(Y3)
+TMAX = (len(piano))/44100 # max time in sec
+df = 1/TMAX
+freq=np.arange(int(n2/2))*df
+
+
+
+Y4 = fft(trumpet)
+n4=len(trumpet)
+power2 = abs(Y4)
+TMAX2 = (len(trumpet))/44100 # max time in sec
+df2 = 1/TMAX2
+freq2=np.arange(int(n4/2))*df2
+```
+
+```python
+# convert the output from fft to a frequency spectrum
+# plot power vs
+plt.figure(figsize=(10,10))
+plt.subplot(2,1,1)
+plt.plot(freq,np.abs(Y3[0:n2//2]),label='Piano')
+plt.grid()
+plt.xlim(0,5000)
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.title('Piano')
+
+
+plt.subplot(2,1,2)
+plt.plot(freq2,np.abs(Y4[0:n4//2]),label='Trumpet')
+plt.grid()
+plt.xlim(0,5000)
+plt.xlabel('X')
+plt.ylabel('Y')
+plt.title('trumpet')
+```
+
+which then plotted this:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/b3dd67cb-aba0-40a8-ac3b-33b4a23593fb)
+
+
+**QUESTIONS**
+
+* Discuss what one can conclude about the sound of the trumpet and piano based on their frequency spectra.
+
+Based on their frequency spectra, the trumpet exhibits a prominent fundamental frequency with strong harmonics decaying at higher frequencies, indicative of its bright and piercing sound. In contrast, the piano's frequency spectrum displays a more evenly distributed set of harmonics across the spectrum, suggesting a richer and more balanced sound characterized by its resonant quality. The distinct patterns in their spectra highlight the unique tonal qualities and timbres associated with each instrument.
+
+* Both instruments are playing the same musical note.  From your Fourier transform results, calculate what note they were playing.  (Hint: the musical note middle C has a frequency of 261 Hz.
+
+
+C6 = trumpet
+
+C5 = piano
+
+
+* Is the note in the audible range?  You can test your answer here: https://www.szynalski.com/tone-generator/
+
+yes
