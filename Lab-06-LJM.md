@@ -8,34 +8,10 @@ In class, we reviewed the units that we will use in the lab, namely our distance
 
 
 # Initialize function
-
-* The Input Is
-  * initial x position, $x_0$
-  * initial y position, $y_0$
-  * initial x velocity, $v_{0x}$
-  * initial y velocity, $v_{0y}$
-  * total time, $tmax$
-  * time step, $dt$
-
-* The function would:
-  *  calculate the number of time steps
-  ```
-  nsteps = int(tmax/dt)
-  ```
-  * create the time, x, y, vx, vy arrays using `np.zeros`
-  * set the first value of the x array to $x_0$
-  * set the first value of the y array to $y_0$
-  * set the first value of the vx array to $v_{0x}$
-  * set the first value of the vy array to $v_{0y}$
-
-* The function should return the following arrays *in this order*:
-  * time array
-  * x position array
-  * y position array
-  * x velocity array
-  * y velocity array
+The function, given initial positions $x_0$ and $y_0$, initial velocities $v_x$ and $v_y$, total time $t_{\text{max}}$, and time step dt, initializes arrays for time, x-position, y-position, x-velocity, and y-velocity using NumPy's `np.zeros` function. It calculates the number of time steps $n_{\text{steps}}$ by dividing $t_{\text{max}}$ by dt, and then sets the initial values of these arrays accordingly. Specifically, it sets the first element of the x-array to x_0, the first element of the y-array to $y_0$, the first element of the $v_x$-array to $v_x$, and the first element of the $v_y$-array to $v_y$. The function returns these arrays in the order: time array, x-position array, y-position array, x-velocity array, and y-velocity array, facilitating the subsequent numerical simulation and analysis of a two-dimensional system's dynamics over the specified time interval.
 
 My Code:
+
 ```python
 # write your initialize function here
 def initialize(x0,y0,v0x,v0y,tmax,dt):
@@ -54,21 +30,7 @@ def initialize(x0,y0,v0x,v0y,tmax,dt):
 
 # Distance Function
 
-This function will calculate the distance between the Earth and Sun given the Earth's x and y positions.  We assumed throughout that the Sun is located at $x=0, y=0$, and that the Sun does not move.
-
-* Input would be
-  * x position, $x$
-  * y position, $y$
-
-* The function will:
-  *  calculate the distance between the Earth and Sun
-  ```
-  r = np.sqrt(x**2 + y**2)
-  ```
-
-
-* The function will return:
-  * the distance $r$
+The function calculates the distance between the Earth and the Sun based on the Earth's given \( x \) and \( y \) positions. It employs the Pythagorean theorem to determine the distance \( r \) as the square root of the sum of the squares of the \( x \) and \( y \) positions. The function returns this distance \( r \) as its output.
 
 My Code:
 ```python
@@ -79,27 +41,7 @@ def distance(x,y):
 ```
 
 # Calculate function
-
-* The Input
-  * time array, $time$
-  * x position, $x$
-  * y position, $y$
-  * x velocity, $v_{x}$
-  * y velocity, $v_{y}$
-  * time step, $dt$
-  *The argument **cromer** that has a default value of ```True```
-
-* The function would then:
-  * calculate vx, vy, and time
-  * if ```cromer=True```, use the Euler-Cromer method to calculate x and y
-  * if ```cromer=False```, use the Euler method to calculate x and y
-
-* The function should return the following arrays *in this order*:
-  * time array
-  * $x$ position array
-  * $y$ position array
-  * $v_{x}$ velocity array
-  * $v_{y}$ velocity array
+The function takes arrays representing time, \( x \) position, \( y \) position, \( x \) velocity, and \( y \) velocity, along with parameters such as the time step \( dt \) and an optional argument \( \text{cromer} \) with a default value of True. It updates the velocity components \( $v_x$ \) and \( $v_y$ \), as well as the time array. Depending on the value of \( \text{cromer} \), it either applies the Euler-Cromer method or the Euler method to calculate the new \( x \) and \( y \) positions. Finally, it returns arrays for time, \( x \) position, \( y \) position, \( x \) velocity, and \( y \) velocity in the specified order, enabling further analysis of the two-dimensional motion over the given time interval.
 
 My Code:
 ```python
@@ -121,33 +63,7 @@ def calculate(time,x,y,vx,vy,dt,cromer=True):
 
 # Make_plots Function
 
-* The Input
-  * time array, $time$
-  * x position, $x$
-  * y position, $y$
-  * x velocity, $v_{x}$
-  * y velocity, $v_{y}$
-
-
-* The function would:
-  * set the figure size to (15,4)
-  ```python
-  plt.figure(figsize=(15,4))
-  plt.subplots_adjust(wspace=.35)
-  ```
-  * use the ```plt.subplot``` command to make a plot with one row and three columns.
-  * plot y vs x in the first panel using scatter, and color the points using the time array.  The following code snippet should help.  Note: we are using ```plt.axis('equal')``` so that the x and y axes are on the same scale.  This will make a circle look like a circle.
-  ```
-  plt.scatter(x,y,c=time,s=10)
-  plt.colorbar(label="Time (yr)")
-  plt.axis('equal')
-  ```
-  * plot x, y, and the radius (```r = np.sqrt(x**2+y**2) ```) vs time in the second plot.
-  * plot vx, vy, and the magnitude of the total velocity  (```v = np.sqrt(vx**2+vy**2) ```) vs time in the third plot.
-  * be sure to label the axes in each plot, and use the correct units.
-  * add a legend to the second and third panels.
-
-* The function will not return anything if done right
+The function generates a multi-panel plot displaying various aspects of the motion described by the input parameters. It sets the figure size and adjusts the spacing between subplots accordingly. Using `plt.subplot`, it divides the plot into three panels arranged in a single row. In the first panel, it plots the \( y \) versus \( x \) positions, coloring the points based on the time array and ensuring the axes have equal scales. In the second panel, it plots the \( x \), \( y \), and radial distance versus time, with appropriate labels and a legend. In the third panel, it plots the \( x \) velocity, \( y \) velocity, and the magnitude of the total velocity versus time, again with proper labeling and a legend. This visualization provides insights into the motion's spatial and temporal characteristics, aiding in the analysis and interpretation of the system's behavior over time.
 
 My Code:
 ```python
@@ -185,27 +101,7 @@ def make_plots(time,x,y,vx,vy):
 
 # Main Function
 
-* The Input
-  * initial x position, $x_0$
-  * initial y position, $y_0$
-  * initial x velocity, $v_{0x}$
-  * initial y velocity, $v_{0y}$
-  * total time, $tmax$
-  * time step, $dt$
-  * optional argument **cromer** that has a default value of ```True```
-
-* The function would:
-  * call **initialize**
-  * call **calculate**
-  * call **make_plots**
-
-
-* The function would return the following arrays *in this order*:
-  * time array
-  * $x$ position array
-  * $y$ position array
-  * $v_{x}$ velocity array
-  * $v_{y}$ velocity array
+The main function takes initial position and velocity parameters along with a total time and time step, with an optional argument specifying the method to use. It proceeds to initialize the system, calculate its evolution, and generate corresponding plots. Upon completion, the function returns arrays representing time, position, and velocity, facilitating further analysis of the system's dynamics.
 
 My Code:
 ```python
@@ -418,17 +314,7 @@ definitely not
 
 # Adapt your model
 
-
-Using the code to model the motion of another planet. I did Saturn for my code
-
-| Planet | Orbital Radius (AU) |
-|-------|---------|
-| Venus | 0.72 |
-| Mars | 1.52 |
-| Jupiter | 5.20 |
-| Saturn | 9.54 |
-| Uranus | 19.19 |
-| Neptune | 30.06 |
+The provided table in the lab is utilized to simulate the motion of a planet, specifically Saturn, within a solar system model. The table presents the orbital radius of various planets in astronomical units (AU), with Saturn having an orbital radius of 9.54 AU. This information is used as input to the code, allowing for the modeling of Saturn's orbital motion within the solar system. By adjusting the parameters accordingly, the code can be adapted to simulate the motion of other planets such as Venus, Mars, Jupiter, Uranus, and Neptune, enabling the exploration of their orbits and interactions within the solar system framework.
 
 My Code:
 ```python
