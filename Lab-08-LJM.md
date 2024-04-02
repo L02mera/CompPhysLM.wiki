@@ -396,3 +396,15 @@ C5 = piano
 * Is the note in the audible range?  You can test your answer here: https://www.szynalski.com/tone-generator/
 
 yes
+
+# Lab Part 2
+
+## Imports
+
+```python
+# import pyplot and numpy
+from matplotlib import pyplot as plt
+import numpy as np
+# import fft and ifft from numpy.fft
+from numpy.fft import fft,ifft,rfft
+```
