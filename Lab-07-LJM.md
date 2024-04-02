@@ -9,17 +9,8 @@ During this lab we first started off with writing a function to implement "The T
 
 # Trapezoid Integration Method
 
-This function will be called **trap** that does the following.
+The function **trap** integrates a given function \( f(x) \) using the trapezoid method. It takes as input arrays of \( y \) values and \( x \) values spanning from $x_{\text{min}}$ to $x_{\text{max}}$. The function calculates the integral of \( f(x) \) over the specified range and returns the result.
 
-Input:
-* array of y values
-* array of x values, spanning from from xmin to xmax
-
-
-Function should integrate using the trapezoid method.
-
-Return:
-* the integral of $f(x)$ between xmin and xmax
 The function for this is below:
 ```python
 # write your function here
@@ -32,13 +23,7 @@ def trap(y,x):
 
 # Area Under The Half Circle
 
-The general equation for a circle is:
-
-$$ r^2 = x^2 + y^2 $$
-
-For a circle of $r=2$, we can solve for the y coordinate:
-
-$$ f(x) = y = \sqrt{2^2 - x^2} $$
+The given equations describe the properties of a circle with radius \( r = 2 \) centered at the origin. The general equation $r^2 = x^2 + y^2$ represents the relationship between the radius \( r \) and the \( x \) and \( y \) coordinates of points on the circle. Solving for the \( y \) coordinate in terms of \( x \), the equation $f(x) = y = \sqrt{2^2 - x^2}$ provides the \( y \) coordinate of points on the circle given their \( x \) coordinate. This equation helps in defining the circular shape and facilitates calculations related to points on the circle's circumference.
 
 The function for this is below:
 ```python
@@ -50,12 +35,8 @@ def mycircle(x,r=2):
 
 ## Calculate the area under the half circle using integration
 
-* In the next cell, array of the x values will be $-2 \le x \le 2$, with 100 divisions between $-2$ and $2$.  
-* I will calculate the corresponding y values using my **mycircle** function.
+In the subsequent code cell, an array of \( x \) values ranging from \(-2\) to \(2\) with \(100\) divisions will be generated. These \( x \) values will be used as input to compute corresponding \( y \) values using the **mycircle** function. Subsequently, the **trap** function will be utilized to calculate the area under the circle defined by the generated \( x \) and \( y \) values. Finally, the resulting area value will be printed using a formatted print statement, rounded to five decimal places. This process allows for the numerical estimation of the area enclosed by the circle and facilitates its accurate representation.
 
-* Then use my **trap** function to calculate the area under the circle.
-
-* then print the value of your area using a formatted print statement. Five decimal places.
 The code i wrote for this is below:
 ```python
 XVals = np.linspace(-2,2,100)
@@ -67,7 +48,7 @@ print(f"the area of the circle is: {AreaT:.5f}")
 
 ## Determine the Accuracy of Your Integral
 
-* Compareing my answer with the accepted value of the integral.
+* Comparing my answer with the accepted value of the integral.
 
 * I also found the percent error
 The code i wrote for this is below:
@@ -82,8 +63,6 @@ Output:
 ```
 
 ## Spacing in the x array
-
-* The region this time will still be $-2 \le x \le 2$ but into 1000 steps.
 
 * **SUMMARY**: describe how the accuracy of your integral changes as the size of the steps in the x direction decreases?
 
@@ -118,17 +97,7 @@ where:
 * $\sigma$ is the standard deviation of the distribution
 
 
-The function **mygauss** does the following:
-
-* Input
-  * x
-  * mean
-  * sigma
-
-* calculate $f(x)$
-
-* Return
-  * $f(x)$
+The function **mygauss** takes three input parameters: \( x \), \( mean \), and \( sigma \). It computes the value of the Gaussian function \( f(x) \) for the given \( x \), mean, and standard deviation \( sigma \). The function then returns the computed value of \( f(x) \).
 
 The function for this is below:
 ```python
@@ -139,13 +108,7 @@ def mygauss(x,mean=0,sigma=1):
 
 ## Integrate your gaussian
 
-* This code will integrate the gaussian between:
-* $ -\sigma \le x \le \sigma $
-
-* Comparing my results with the expected answer, and calculate your percent error.
-
-* The expected answer is, [look here](https://en.wikipedia.org/wiki/Normal_distribution)
-
+The code aims to integrate the Gaussian function within the range from \( -sigma \) to \( sigma \). After computing the integral, it compares the obtained result with the expected answer derived from the properties of the normal distribution. The expected answer is obtained from established mathematical formulations for the Gaussian function, typically provided in statistical references or textbooks. The percent error between the calculated and expected values is then computed to assess the accuracy of the numerical integration. This process enables validation of the integration method and provides insights into the precision of the computed result relative to theoretical expectations.
 The code i wrote for this is below:
 
 ```python
@@ -256,12 +219,7 @@ The Area Of the Gaussian function is: 0.68269
 
 # Monte Carlo
 
-* The function **mcintegrate** in going to be in the cell below.
-* My function should have an optional input argument, **visualize**, with a default value of ```False```.  If ```visualize=True```, my function should create a plot that shows:
-  * the function being integrated with a black solid line;
-  * the points that fall below the function as blue circles;
-  * the points that fall above the function as red circles;
-  * a title that reports the area.
+The function **mcintegrate** will have an optional input argument named **visualize**, which defaults to ```False```. If **visualize** is set to ```True```, the function will create a plot that includes the following elements: the function being integrated represented by a black solid line, points falling below the function depicted as blue circles, points above the function shown as red circles, and a title reporting the area under the curve. This visualization provides a graphical representation of the Monte Carlo integration process, aiding in understanding the distribution of points relative to the function and facilitating interpretation of the integration result.
 
 ```python
 # your monte carlo function here
