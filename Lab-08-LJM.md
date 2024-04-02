@@ -408,3 +408,397 @@ import numpy as np
 # import fft and ifft from numpy.fft
 from numpy.fft import fft,ifft,rfft
 ```
+
+# FFT
+
+This code was from the slides in class that was just copied onto the notebook
+
+```python
+# your function here
+from cmath import exp,pi
+def dft(y):
+  """
+  PARAMETERS
+  y: array giving amplitude at evenly spaced time intervals
+
+  RETURN
+  c: fourier coefficients
+
+  """
+  # you can copy code from the slides
+  N = len(y)
+
+  c = np.zeros(N//2+1,complex)
+
+  for n in range(N//2+1):
+    for m in range(N):
+      c[n] += y[m] * exp(-2j * pi * m * n/N)
+  return c
+```
+
+In the lab, we constructed a composite cosine wave by summing individual cosine waves with different frequencies and amplitudes, then passed its amplitude values into a Discrete Fourier Transform (DFT) function. This allowed us to analyze the frequency spectrum of the composite wave. Comparing our DFT results with `numpy.fft.fft`, we ensured the accuracy of our implementation by validating its consistency with a widely-used library for Fourier analysis.
+
+This was my code:
+
+```python
+# rebuild sum of 3 cosine waves here
+om = np.array([np.pi,2*np.pi,4*np.pi])
+Twave = 2*np.pi/om
+print(Twave)
+amp = [0.5,1,0.75]
+phi = [np.pi/2,np.pi,3*np.pi/2]
+phi = np.zeros(len(om))
+t = np.linspace(0,4,100)
+plt.figure()
+sumwave = np.zeros(len(t))
+for i,o in enumerate(om):
+  y = amp[i]*np.cos(om[i]*t+phi[i])
+  sumwave += y
+  plt.plot(t,y,label=f"cos wave {i}")
+plt.plot(t,sumwave,lw='3',color='k',ls='-',label='Sum',alpha=0.5)
+plt.legend()
+```
+
+this is then what the coide plotted:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/24fa2a3a-0ac5-4b34-9214-5a3cfafa5a57)
+
+
+as you can see the different waves in the plots and the you can sewe the sum of the waves from the lighjt grey line that is also labeled in the graph. 
+
+```python
+# pass your y array into your dft function
+dft(y)
+```
+
+this code then showed what the functiuon did to my y values:
+
+```python
+array([ 7.50000000e-01+0.00000000e+00j,  7.61166329e-01+2.39206156e-02j,
+        7.96851842e-01+5.01336685e-02j,  8.64781244e-01+8.17458955e-02j,
+        9.83036284e-01+1.24186363e-01j,  1.19545451e+00+1.89341394e-01j,
+        1.63232003e+00+3.11381698e-01j,  2.90889063e+00+6.50214092e-01j,
+        3.61215007e+01+9.27442506e+00j, -2.95543288e+00-8.58632626e-01j,
+       -1.31999210e+00-4.28891431e-01j, -8.10527278e-01-2.91807776e-01j,
+       -5.64543090e-01-2.23518421e-01j, -4.20966952e-01-1.82168667e-01j,
+       -3.27633052e-01-1.54172411e-01j, -2.62572376e-01-1.33787308e-01j,
+       -2.14939974e-01-1.18164251e-01j, -1.78774099e-01-1.05726707e-01j,
+       -1.50531372e-01-9.55301135e-02j, -1.27977031e-01-8.69731007e-02j,
+       -1.09634279e-01-7.96539661e-02j, -9.44896920e-02-7.32937181e-02j,
+       -8.18258529e-02-6.76922325e-02j, -7.11214563e-02-6.27019982e-02j,
+       -6.19891908e-02-5.82117249e-02j, -5.41357411e-02-5.41357411e-02j,
+       -4.73352513e-02-5.04069229e-02j, -4.14112582e-02-4.69718521e-02j,
+       -3.62241055e-02-4.37874216e-02j, -3.16620012e-02-4.08184060e-02j,
+       -2.76345469e-02-3.80356907e-02j, -2.40679814e-02-3.54149592e-02j,
+       -2.09016338e-02-3.29357048e-02j, -1.80852435e-02-3.05804767e-02j,
+       -1.55769123e-02-2.83342983e-02j, -1.33415218e-02-2.61842108e-02j,
+       -1.13494993e-02-2.41189138e-02j, -9.57584756e-03-2.21284781e-02j,
+       -7.99937432e-03-2.02041132e-02j, -6.60207875e-03-1.83379792e-02j,
+       -5.36865825e-03-1.65230311e-02j, -4.28611089e-03-1.47528904e-02j,
+       -3.34341386e-03-1.30217372e-02j, -2.53126280e-03-1.13242188e-02j,
+       -1.84186066e-03-9.65537170e-03j, -1.26874713e-03-8.01055409e-03j,
+       -8.06661922e-04-6.38538662e-03j, -4.51436532e-04-4.77569967e-03j,
+       -1.99910468e-04-3.17748590e-03j, -4.98689731e-05-1.58685646e-03j,
+       -1.69864123e-14+2.42351461e-14j])
+```
+
+From knowig this information i then had to compare the output from your function with the output from np.fft.fft
+```python
+# plot the frequency spectrum for both
+np.fft.fft(y)
+
+plt.figure(figsize=(12,4))
+plt.subplot(1,2,1)
+plt.plot(dft(y))
+
+plt.subplot(1,2,2)
+plt.plot(rfft(y))
+```
+
+which then printed out these 2 plots:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/15c72daf-4e93-4f8b-b42a-88aad0bb79ca)
+
+which basically shows on the x-axis my x values after using the dft fuinction as well as the y values for the y-axis
+
+After this i had to show the time of how long it takes the dft function to run by using %time
+```python
+%time dft(sumwave) 
+```
+
+this then printed out this:
+
+```python
+CPU times: user 15.2 ms, sys: 0 ns, total: 15.2 ms
+Wall time: 17.7 ms
+```
+
+which basically tells you the speef of how the function took to get eh values. 
+
+After this we then had to do the same but for the built in fft function and compare the speed to each other.
+
+thuis then prints out this time for the fft built function:
+```python
+CPU times: user 36 µs, sys: 0 ns, total: 36 µs
+Wall time: 40.8 µs
+```
+
+# The Inverse Fourier Transform
+
+The process involves computing the inverse Fourier transform (ifft) of a summed cosine wave previously transformed using the Fast Fourier Transform (fft), aiming to compare it with the original wave. By plotting both waves on the same graph, with the original depicted by a solid line and the reconstructed wave by black circles, the comparison illustrates the fidelity of the ifft in recreating the original wave from its frequency components. 
+
+
+```python
+# your code here
+Y1 = fft(sumwave)
+ynew = ifft(Y1)
+```
+and
+```python
+# your plot here
+plt.figure(figsize=(12,4))
+plt.plot(t,ynew,'ko',label='ifft Of Sum Wave')
+plt.plot(t,sumwave,label='Sum Wave')
+plt.xlabel('Time (s)')
+plt.ylabel('Amplitude')
+plt.legend()
+```
+
+this 2 code cells then plots this:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/6cff3d72-2a02-481a-92ba-d0094640a236)
+
+which as you can see that my functiona and the built in function in the colab is very similar indicated from the labels in the graphs. 
+
+# Filtered Noise
+
+The task involves developing a program to filter noise from an audio signal, achieved by constructing a sine or cosine function with a frequency of 1 Hz and adding two additional cosine functions with frequencies ten and fifteen times higher and amplitudes ten and fifteen times lower, respectively. These high-frequency waves are considered noise. The program includes a function called `filter_noise`, which takes the input wave and returns the cleaned function. Visual representations demonstrate the original wave, the Fourier components of both the original and cleaned signals, and the input and cleaned signals, showcasing the effectiveness of the noise filtering process.
+
+My code:
+```python
+# Your code here to construct input signal
+t = np.linspace(0,4,1000)
+f = 1
+cos1 = np.cos(2*pi*f*t)
+cos2 = 1/10 * np.cos(2*np.pi*10*t)
+cos3 = 1/15 * np.cos(2*np.pi*15*t)
+sumwave = cos1+cos2+cos3
+# plot the input signal
+plt.plot(t,sumwave)
+```
+From my code this then plots the plot below:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/d0209810-0f89-4e33-ab9f-ec153063cbd8)
+
+From the plot it is very similar to the provided demonstration plots given from the lab.
+
+```python
+def filter_noise(y,t,fmax=10):
+  # take the fft
+  y_fft = rfft(y)
+  n=len(t)
+  TMAX = (t[1]-t[0])*(n-1)
+  df = 1/TMAX
+
+  frequency = np.arange(int(n/2)+1)*df
+  # filter noise - any frequencies above fmax
+  for i in range(len(frequency)):
+    if frequency[i] >= fmax:
+      y_fft[i] = 0
+  # take the ifft of the filtered wave
+  yfiltered = np.fft.irfft(y_fft)
+  # return results
+  return yfiltered
+```
+```python
+yfiltered = filter_noise(sumwave, t)
+
+plt.plot(t,sumwave,lw = 1)
+plt.plot(t,yfiltered,lw = 4, alpha=0.5)
+```
+Using this code above will than plot this figure below:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/28e6b969-22e0-4270-ae60-03a192e5df39)
+
+From this plot and fromt he lab you cna see that this plot id the summwave of the original blue wave and is similar to the porefemce one given to us in the lab assignment. 
+
+# Using Wav File
+
+In this task, we aim to analyze how different combinations of waves, known as overtones, contribute to the diverse timbres produced by various musical instruments. We start by listening to and downloading .wav files of different instruments playing the same note, C4, which corresponds to a dominant wave of 262 Hz. These files are sourced from the University of Iowa musical instrument samples. By examining the overtones present in each instrument's sound, we can gain insights into the unique characteristics and timbres of different musical instruments.
+
+```python
+from IPython.display import Audio,display
+
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/trumpet-C4.wav'
+url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/violin-C4.wav'
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/flute-C4.wav'
+#url='https://www.ee.columbia.edu/~dpwe/sounds/instruments/piano-C4.wav'
+
+Audio(url=url)
+```
+
+then from this we than to download the wav files with the code below:
+
+```python
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/piano-C4.wav -O pianoC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/trumpet-C4.wav -O trumpetC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/violin-C4.wav -O violinC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/flute-C4.wav -O fluteC4.wav
+```
+
+## Reading In The Files
+
+In this section, we focus on reading in a .wav file, a common audio format, for analysis. While there are multiple tools available for this task, we opt to utilize `scipy.io.wavfile`. However, it's worth noting the existence of alternative libraries such as `librosa`, which provides additional functionalities for audio processing and analysis. By utilizing these tools, we can effectively read in .wav files and proceed with further analysis, enabling us to explore the content and characteristics of audio data.
+
+```python
+from scipy.io import wavfile
+import librosa
+
+samplerate, signal = wavfile.read('violinC4.wav')
+
+Audio(data=signal, rate=samplerate)
+```
+
+then with this code below we had to visulaize the code in a graph:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/358db557-9ede-44ae-aafe-d942b0771515)
+
+Next we had to do the same but for all of the instruments and using subplot to plot it all
+
+```python
+# compare all 4 audio files in one figure with 4 rows and 1 column
+############
+## VIOLIN ##
+############
+sampleratev, signalv = wavfile.read('violinC4.wav')
+Nv = len(signalv)
+Tv = 1/sampleratev
+tv = Nv/sampleratev
+tv_array = np.arange(0,tv,Tv)
+
+YV = fft(signalv)
+TMAXv = (Tv)*(Nv-1)
+dfv = 1/TMAXv
+vfrequency = np.arange(int(Nv/2)+1)*dfv
+
+###########
+## PIANO ##
+###########
+sampleratep, signalp = wavfile.read('pianoC4.wav')
+Np = len(signalp)
+Tp = 1/sampleratep
+tp = Np/sampleratep
+tp_array = np.arange(0,tp,Tp)
+
+YP = fft(signalp)
+TMAXp = (Tp)*(Np-1)
+dfp = 1/TMAXp
+pfrequency = np.arange(int(Np/2)+1)*dfp
+
+#############
+## TRUMPET ##
+#############
+sampleratet, signalt = wavfile.read('trumpetC4.wav')
+Nt = len(signalt)
+Tt = 1/sampleratet
+tt = Nt/sampleratet
+tt_array = np.arange(0,tt,Tt)
+
+YT = fft(signalt)
+TMAXt = (Tt)*(Nt-1)
+dft = 1/TMAXt
+tfrequency = np.arange(int(Nt/2)+1)*dft
+
+###########
+## FLUTE ##
+###########
+
+sampleratef, signalf = wavfile.read('fluteC4.wav')
+Nf = len(signalf)
+Tf = 1/sampleratef
+tf = Nf/sampleratef
+tf_array = np.arange(0,tf,Tf)
+
+YF = fft(signalf)
+TMAXf = (Tf)*(Nf-1)
+dff = 1/TMAXf
+ffrequency = np.arange(int(Nf/2)+1)*dff
+```
+
+Plotting code:
+
+```python
+# plot the output from fft (plot power versus frequency) for all 4 instruments
+plt.figure(figsize=(16,18))
+
+plt.subplot(4,2,1)
+plt.title('Violin')
+plt.plot(tv_array,signalv)
+plt.xlabel('time (sec)')
+plt.ylabel('amplitude')
+
+plt.subplot(4,2,2)
+plt.plot(vfrequency[:Nv//2+1],np.abs(YV[:Nv//2+1]))
+
+
+plt.subplot(4,2,3)
+plt.title('Piano')
+plt.plot(tp_array,signalp)
+plt.xlabel('time (sec)')
+plt.ylabel('amplitude')
+
+plt.subplot(4,2,4)
+plt.plot(pfrequency[:Np//2+1],np.abs(YP[:Np//2+1]))
+
+
+plt.subplot(4,2,5)
+plt.title('Trumpet')
+plt.plot(tt_array,signalt)
+plt.xlabel('time (sec)')
+plt.ylabel('amplitude')
+
+plt.subplot(4,2,6)
+plt.plot(tfrequency[:Nt//2+1],np.abs(YT[:Nt//2+1]))
+
+
+plt.subplot(4,2,7)
+plt.title('Flute')
+plt.plot(tf_array,signalf)
+plt.xlabel('time (sec)')
+plt.ylabel('amplitude')
+
+plt.subplot(4,2,8)
+plt.plot(ffrequency[:Nf//2+1],np.abs(YF[:Nf//2+1]))
+```
+
+this then proceeds to plot:
+
+![image](https://github.com/L02mera/CompPhysLM/assets/135058438/3d67a81c-5c84-4cbc-8780-fb02b3d2ae7c)
+
+which you can see that this plot is almost perfect to the demonstration plot given from the cell above. 
+
+# Adding Noise
+
+In this task, we are adding noise to a .wav file by first downloading, creating, or selecting an existing .wav file. We then read in the chosen file and perform a Fast Fourier Transform (FFT) to analyze its frequency components. Next, we introduce noise by altering one of the Fourier coefficients to a non-zero value. Afterward, we apply the inverse Fourier transform (IFFT) to create a new sound file with the added noise. Finally, we play the resulting file with the introduced noise using the provided code snippet `Audio(data=newsignal, rate=samplerate)`. This process allows us to examine the impact of noise on the audio content.
+
+```python
+sampleratev2,signalv2 = wavfile.read('violinC4.wav')
+new = fft(signalv2)
+
+nnoise = 15000
+randoms = np.random.randint(low=0,high=len(new),size=nnoise)
+ampmax = 20000
+amps = -ampmax +np.random.random(size=nnoise)*2*ampmax
+Ynoise = new.copy()
+Ynoise[randoms] = amps
+newnoise = ifft(Ynoise)
+
+Audio(data=newnoise, rate=sampleratev)
+
+samplerate, signal = wavfile.read('violinC4.wav')
+Audio(data=signal,rate=samplerate)
+```
+
+which then produces the same note from the different instruments with added noise. 
+
+
