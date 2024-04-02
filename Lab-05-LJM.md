@@ -127,16 +127,7 @@ Velocity = data['Data Set 1:Velocity(m/s)']
 
 ## Function to calculate acceleration
 
-The function **acceleration** will do the following:
-
-* Input
-  * spring constant, $k$
-  * mass, $m$
-  * displacement from equilibrium, $dx$
-
-* The functions purpose is to calculate the acceleration using Hooke's law.
-
-* The function will return acceleration
+The acceleration function computes the acceleration of a mass attached to a spring based on Hooke's law. It takes three inputs: the spring constant (k), the mass (m), and the displacement from the equilibrium position \( dx \). Hooke's law states that the force exerted by a spring is directly proportional to its displacement from equilibrium. Therefore, the acceleration can be determined by dividing the force exerted by the mass by its mass. The function computes this acceleration and returns it as the output.
 
 ```python
 def accelerationHL(k, m, dx):
@@ -160,25 +151,7 @@ def accelerationHL(k, m, dx):
 
 ## Initialize Function
 
-* Input
-  * initial position, $x_0$
-  * initial velocity, $v_0$
-  * total time, $tmax$
-  * time step, $dt$
-
-* The functions purpose is to:
-  *  calculate the number of time steps
-  ```
-  nsteps = int(tmax/dt)
-  ```
-  * create the time, position and velocity arrays using `np.zeros`
-  * set the first value of the position array to $x_0$
-  * set the first value of the velocity array to $v_0$
-
-* The function would return
-  * time array
-  * position array
-  * velocity array
+The function initializes arrays for time, position, and velocity based on provided initial conditions and parameters. Firstly, it calculates the number of time steps, $n_{\text{steps}}$, by dividing the total time, $t_{\text{max}}$, by the time step, \( dt \). It then creates arrays for time, position, and velocity using NumPy's `np.zeros` function, with sizes determined by $n_{\text{steps}}$. The initial position, $x_0$, and initial velocity, \( v_0 \), are assigned to the first elements of their respective arrays. Finally, it returns the time array, position array, and velocity array as the output of the function. This structured approach facilitates the simulation of dynamic systems over specified time intervals, allowing for detailed analysis and modeling of physical phenomena.
 
 ```python
 # write your initialize function
@@ -215,20 +188,7 @@ def initialize(x0, v0, tmax, dt):
 
 ## Function To Calculate Euler
 
-* Input
-  * time array
-  * position array
-  * velocity array
-  * spring constant, $k$
-  * mass, $m$
-  * time step, dt
-
-* The function is going calculate the position and velocity as a function of time using the Euler method.
-
-* Return
-  * time array
-  * position array
-  * velocity array
+The function takes arrays representing time, position, and velocity as input, denoted as \( \text{time\_array} \), \( \text{position\_array} \), and \( \text{velocity\_array} \) respectively, along with parameters such as the spring constant \( k \), mass \( m \), and time step \( dt \). Within the function, it iterates through each time step, updating the position and velocity using the Euler method. This involves computing the new position \( x_i \) and velocity $v_i$ based on the previous values $x_{i-1}$ and $v_{i-1}$, as well as the acceleration, which is determined by the spring constant \( k \), the current position $x_{i-1}$, and the mass \( m \). These updated position and velocity values are then stored in their respective arrays. After iterating through all time steps, the function returns the updated time array, position array, and velocity array as the output. This enables the simulation of the mass-spring system's behavior over a specified time interval using numerical methods.
 
 ```python
 # write your calculate function here
@@ -304,6 +264,8 @@ plt.ylabel('Position')
 plt.legend()
 ```
 
+The code initializes variables for the initial position and velocity, as well as parameters like period, amplitude, mass, spring constant, time step, and maximum time. It then calls two functions: `initialize` to set up arrays for time, position, and velocity, and `calculate` to compute the position and velocity arrays using numerical methods. Subsequently, it plots the position versus time, comparing the numerical solution with an analytic solution. The plot is customized with appropriate labels and legends. Overall, the code serves to simulate and visualize the behavior of a dynamic system described by the provided parameters and initial conditions.
+
 This Code Then Plots this:
 
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/f1ba3b95-6af1-4d67-a242-99aab7b3b72e)
@@ -313,11 +275,7 @@ This Code Then Plots this:
 
 The total mechanical energy of a mass oscillating on a spring is:
 
-$$ E = KE + PE  $$
-
-For a one-dimensional oscillator that is moving only in the x direction, the total energy is:
-
-$$ E = \frac{1}{2}m v_x^2 + \frac{1}{2} k x^2 $$
+The equation represents the total energy E of a one-dimensional oscillator moving solely along the x-direction. It is the sum of the kinetic energy KE and the potential energy PE of the system. The kinetic energy KE is calculated as half the mass m times the velocity $v_x$ squared, while the potential energy PE is half the spring constant k times the displacement x squared. This expression quantifies the total energy of the oscillator, capturing both its kinetic and potential components.
 
 
 **Questions From Lab**
@@ -350,12 +308,7 @@ This code Plots:
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/4259dbc7-19f7-4365-8aa1-26c01a76a6af)
 
 
-# Euler-Cromer Solution
-
-* This Section Adjust the code so that the $\omega_{i+1}$ is used to calculate $\theta_{i+1}$.
-* Replot the position vs time.
-* Replot total energy vs time.
-
+In this section, the code is modified to implement the Euler-Cromer method for numerical integration. Specifically, the angular velocity $omega_{i+1}$ is utilized to calculate the angle $theta_{i+1}$ in the updated solution. After adjusting the code accordingly, the position versus time plot is re-rendered to reflect these changes. Additionally, a plot depicting the total energy versus time is generated to provide insights into the system's energy conservation over the simulated time interval. This adjustment enhances the accuracy of the numerical solution and ensures consistency with the dynamics of the oscillator, as well as facilitates the analysis of energy conservation throughout the simulation.
 
 **Questions From Lab**
 
