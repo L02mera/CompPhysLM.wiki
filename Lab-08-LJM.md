@@ -16,19 +16,7 @@ from matplotlib import pyplot as plt
 ```
 
 # Summing cosine functions
-
-The general form on a cosine function is:
-
-$$ f(t) = A cos(\omega t + \phi) $$
-
-For the first part I made 3 different cosine functions over the range $0 < t < 4$
-
-* time array that goes from $0 < t < 4$ with 100 steps
-* angular frequencies: $\omega = [\pi,2\pi,4\pi]$
-* amplitudes: $A = [0.5, 1, 0.75]$
-* phase shifts: $\phi = [\pi/2,\pi,3\pi/2]$
-* graphs the individual curves and the sum of the three cosine functions.
-
+The task involves generating three cosine functions over the time range \(0 < t < 4\), each with different angular frequencies, amplitudes, and phase shifts. Specifically, the time array is created to span from \(0\) to \(4\) with \(100\) steps. Three sets of parameters are defined: angular frequencies \( $\omega = [\pi, 2\pi, 4\pi]$ \), amplitudes \( $A = [0.5, 1, 0.75]$ \), and phase shifts \( $\phi = [\pi/2, \pi, 3\pi/2]$ \). These parameters are used to define the individual cosine functions. Subsequently, the code plots each individual cosine curve along with the sum of the three cosine functions. This visualization allows for the comparison of the individual components and their combined effect on the overall waveform.
 For this my code was:
 
 ```python
@@ -249,7 +237,6 @@ plt.xlim(0,20)
 This then plots:
 
 ![image](https://github.com/L02mera/CompPhysLM/assets/135058438/6697b791-67a0-4dfc-8dcb-e396eaa8dbb0)
-
 
 
 Comparing the dominant period derived from Fourier coefficients with the estimated period from the graph of sunspot activity provides validation of the analysis. If these periods closely align, it suggests consistency between visual observations and mathematical findings. Furthermore, comparing the identified period with the known value of the solar cycle period offers additional confirmation of the accuracy of the Fourier analysis, reinforcing the reliability of the results.
