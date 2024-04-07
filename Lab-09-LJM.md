@@ -126,9 +126,11 @@ the data table then looked like this:
 
 To visualize the seismic waveform data, three plots are created with acceleration, velocity, and displacement plotted against time. Each plot is arranged in a grid with three rows and one column. The acceleration is measured in cm/s^2, the velocity in cm/s, and the displacement in cm. By plotting these parameters against time, the evolution of the seismic waves over the recording period can be observed and analyzed.
 
-**QUESTION**
+**QUESTION FROM LAB**
 
 Can you notice any oscillations in the time series data?  If so, what is the approximate period of the oscillations?
+
+Yes below you can see oscillation but very quick and shirt in length. 
 
 ```python
 # plot the amplitude of acceleration, velocity, and displacement versus time
@@ -169,7 +171,7 @@ To gain a clearer understanding of the seismic waves recorded, we can construct 
 
 To analyze the frequency content of the seismic waveform data, Fourier spectra of the acceleration, velocity, and displacement are plotted using the `fft` function from the `np.fft` module in Python. The plots are arranged in a grid with three rows and one column using the `subplot` command. Two versions of each spectrum are generated: one where the frequency axis extends to the Nyquist frequency (`frequency[0:N//2+1]`), providing a comprehensive view of the frequency range, and another where the plot focuses on the dominant frequencies. This focus is achieved by setting limits on the x-axis using `plt.xlim(xmin, xmax)`. These spectra offer insights into the predominant frequencies present in the seismic waveforms, aiding in the identification of key wave characteristics and phenomena contributing to the recorded oscillations.
 
-**QUESTIONS**
+**QUESTIONS FROM LAB**
 1. At what frequency is the amplitude maximum?  Over what range in frequencies does the Fourier spectrum show large amplitudes?
 1. Are the frequencies the same for the acceleration, velocity, and displacement data?
 2. Convert the range of dominant frequencies of the acceleration into a corresponding range in periods, where $f = 1/T$.
@@ -255,7 +257,7 @@ The Fourier spectra plotted on the left show the real frequencies in their full 
 
 As a structural engineer, it's crucial to consider the resonance frequencies of buildings to avoid potential structural vulnerabilities during earthquakes. The scaling relation between resonant frequency or period and the number of stories in a building is expressed by the equations: $f_0 = \frac{10}{N_{stories}}$ for frequency, and $T_0 = 0.1 \times N_{stories}$ for period, where $N_{stories}$ represents the number of stories in the building. This relationship indicates that as the number of stories increases, the resonant frequency decreases, and vice versa. By understanding and applying these scaling relations, engineers can design buildings with resonant frequencies that are sufficiently different from the frequencies associated with earthquake waves, thereby minimizing the risk of resonance-induced structural damage during seismic events.
 
-**QUESTIONS**
+**QUESTIONS FROM LAB**
 
 1. Based on this, what size buildings would resonate if another similar earthquake struck near Mexico City?  
 
